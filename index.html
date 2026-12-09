@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bitcoin MVRV-Z Sonora</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#0b1218" />
+  <style>
+    :root {
+      --bg: #0b1218;
+      --card: #121c24;
+      --card-2: #17232d;
+      --text: #eef4f8;
+      --muted: #93a6b5;
+      --accent: #18a957;
+      --accent-soft: rgba(24, 169, 87, 0.16);
+      --warn: #e09f3e;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      line-height: 1.4;
+    }
+
+    .wrap {
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      font-size: 0.9rem;
+      color: #d6e4ee;
+    }
+
+    .badge {
+      background: var(--accent-soft);
+      color: #5be095;
+      border: 1px solid rgba(91, 224, 149, 0.35);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 0 0 4px;
+      font-size: 1.55rem;
+    }
+
+    .sub {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .label {
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-bottom: 6px;
+    }
+
+    .val {
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 0.78rem;
+      margin-top: 6px;
+    }
+
+    .ok-text { color: #4ce08a; }
+    .wait-text { color: var(--warn); }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 0;
+    }
+
+    .toggle-row + .toggle-row {
+      border-top: 1px solid var(--border);
+      margin-top: 8px;
+      padding-top: 14px;
+    }
+
+    .toggle-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+
+    .toggle-desc {
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 2px;
+    }
+
+    input[type="checkbox"].switch {
+      width: 48px;
+      height: 28px;
+      appearance: none;
+      background: #2a3a47;
+      border-radius: 999px;
+      position: relative;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    input[type="checkbox"].switch:checked {
+      background: var(--accent);
+    }
+
+    input[type="checkbox"].switch::after {
+      content: "";
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #fff;
+      top: 3px;
+      left: 3px;
+      transition: transform 0.18s ease;
+    }
+
+    input[type="checkbox"].switch:checked::after {
+      transform: translateX(20px);
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .btn-green {
+      background: var(--accent);
+      color: #062111;
+    }
+
+    .btn-dark {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-warn {
+      background: #8f2d2d;
+      color: #fff;
+    }
+
+    .status-box {
+      border-radius: 14px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      margin-bottom: 14px;
+    }
+
+    .status-box.active {
+      background: rgba(24, 169, 87, 0.18);
+      border-color: rgba(76, 224, 138, 0.45);
+    }
+
+    .status-title {
+      font-weight: 800;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .footer-links {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    a {
+      color: #6bc2ff;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">₿ BITCOIN MVRV-Z SONORA</div>
+      <div class="badge">AUDIO + VIBRACIÓN · PWA</div>
+    </div>
+
+    <h1>Monitor de valoración</h1>
+    <p class="sub">Vigila la zona verde del MVRV-Z y el precio realizado con aviso sonoro y vibración.</p>
+
+    <div class="grid">
+      <div class="card">
+        <div class="label">MVRV Z-Score</div>
+        <div class="val" id="mvrvVal">--</div>
+        <div class="meta" id="mvrvMeta">Esperando lectura...</div>
+      </div>
+
+      <div class="card">
+        <div class="label">Precio BTC</div>
+        <div class="val" id="priceVal">--</div>
+        <div class="meta" id="priceMeta">USD · último dato</div>
+      </div>
+
+      <div class="card">
+        <div class="label">Precio realizado</div>
+        <div class="val" id="realizedVal">--</div>
+        <div class="meta" id="realizedMeta">Esperando lectura...</div>
+      </div>
+
+      <div class="card">
+        <div class="label">Comparación de precio</div>
+        <div class="val wait-text" id="cmpVal">--</div>
+        <div class="meta" id="cmpMeta">Sin evaluar</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="toggle-row">
+        <div>
+          <div class="toggle-title">Confirmar zona verde MVRV-Z</div>
+          <div class="toggle-desc">Comprueba el color en el gráfico oficial y marca si está verde.</div>
+        </div>
+        <input type="checkbox" class="switch" id="greenToggle" />
+      </div>
+
+      <div class="toggle-row">
+        <div>
+          <div class="toggle-title">Alarma sonora y vibración</div>
+          <div class="toggle-desc">Suena y vibra cuando se cumplen ambas condiciones con la app abierta.</div>
+        </div>
+        <input type="checkbox" class="switch" id="alarmToggle" checked />
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn-green" id="refreshBtn" type="button">Actualizar datos</button>
+      <button class="btn-dark" id="unlockAudioBtn" type="button">Activar y probar audio</button>
+    </div>
+
+    <div class="actions">
+      <button class="btn-dark" id="notifBtn" type="button">Permitir notificaciones</button>
+      <button class="btn-warn" id="stopAlertBtn" type="button">Silenciar alerta</button>
+    </div>
+
+    <div class="status-box" id="statusBox">
+      <div class="status-title" id="statusTitle">Evaluando condiciones...</div>
+      <div class="meta" id="statusDesc">Toca "Activar y probar audio" para habilitar el sonido en Android.</div>
+    </div>
+
+    <div class="footer-links">
+      Gráficos de referencia: <a href="https://www.lookintobitcoin.com/charts/mvrv-zscore/" target="_blank" rel="noopener">Abrir MVRV-Z en Look Into Bitcoin ↗</a>
+    </div>
+  </div>
+
+  <script>
+    const ENDPOINT = "https://www.explore21.com/api/charts/mvrv-zscore";
+
+    const els = {
+      mvrvVal: document.getElementById("mvrvVal"),
+      mvrvMeta: document.getElementById("mvrvMeta"),
+      priceVal: document.getElementById("priceVal"),
+      priceMeta: document.getElementById("priceMeta"),
+      realizedVal: document.getElementById("realizedVal"),
+      realizedMeta: document.getElementById("realizedMeta"),
+      cmpVal: document.getElementById("cmpVal"),
+      cmpMeta: document.getElementById("cmpMeta"),
+      greenToggle: document.getElementById("greenToggle"),
+      alarmToggle: document.getElementById("alarmToggle"),
+      refreshBtn: document.getElementById("refreshBtn"),
+      unlockAudioBtn: document.getElementById("unlockAudioBtn"),
+      notifBtn: document.getElementById("notifBtn"),
+      stopAlertBtn: document.getElementById("stopAlertBtn"),
+      statusBox: document.getElementById("statusBox"),
+      statusTitle: document.getElementById("statusTitle"),
+      statusDesc: document.getElementById("statusDesc")
+    };
+
+    let audioCtx = null;
+    let alertLoopId = null;
+    let audioUnlocked = false;
+    let currentState = {
+      mvrv: null,
+      price: null,
+      realized: null,
+      date: null,
+      belowRealized: false
+    };
+
+    function formatUsd(n) {
+      if (typeof n !== "number" || Number.isNaN(n)) return "--";
+      return "USD " + Math.round(n).toLocaleString("en-US");
+    }
+
+    function ensureAudioContext() {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      if (!audioCtx) {
+        audioCtx = new Ctx();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+      audioUnlocked = true;
+      return audioCtx;
+    }
+
+    function playToneBurst() {
+      const ctx = ensureAudioContext();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+      const notes = [784, 1046.5, 784, 1046.5];
+
+      notes.forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, now + idx * 0.16);
+
+        gain.gain.setValueAtTime(0.0001, now + idx * 0.16);
+        gain.gain.exponentialRampToValueAtTime(0.28, now + idx * 0.16 + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.16 + 0.14);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + idx * 0.16);
+        osc.stop(now + idx * 0.16 + 0.15);
+      });
+
+      if (navigator.vibrate) {
+        navigator.vibrate([220, 110, 220, 110, 320]);
+      }
+    }
+
+    function startAlarmLoop() {
+      if (alertLoopId) return;
+      playToneBurst();
+      alertLoopId = setInterval(() => {
+        if (document.visibilityState === "visible" && els.alarmToggle.checked && els.greenToggle.checked && currentState.belowRealized) {
+          playToneBurst();
+        }
+      }, 4500);
+    }
+
+    function stopAlarmLoop() {
+      if (alertLoopId) {
+        clearInterval(alertLoopId);
+        alertLoopId = null;
+      }
+      if (navigator.vibrate) {
+        navigator.vibrate(0);
+      }
+    }
+
+    function sendBrowserNotification(title, body) {
+      if ("Notification" in window && Notification.permission === "granted") {
+        try {
+          new Notification(title, { body });
+        } catch (_) {}
+      }
+    }
+
+    function evaluateConditions() {
+      const isGreen = els.greenToggle.checked;
+      const isAlarmOn = els.alarmToggle.checked;
+      const bothMet = isGreen && currentState.belowRealized;
+
+      if (bothMet) {
+        els.statusBox.classList.add("active");
+        els.statusTitle.textContent = "¡AMBAS CONDICIONES CUMPLIDAS!";
+        els.statusDesc.textContent = isAlarmOn
+          ? (audioUnlocked
+              ? "Zona verde confirmada y BTC por debajo del precio realizado. Alarma sonora y vibración activas."
+              : "Condiciones cumplidas. Toca 'Activar y probar audio' para escuchar el tono en este dispositivo.")
+          : "Condiciones cumplidas, pero el interruptor de alarma está apagado.";
+
+        if (isAlarmOn && document.visibilityState === "visible") {
+          startAlarmLoop();
+          sendBrowserNotification("Bitcoin MVRV-Z Sonora", "Zona verde confirmada y BTC por debajo del precio realizado.");
+        } else {
+          stopAlarmLoop();
+        }
+      } else {
+        stopAlarmLoop();
+        els.statusBox.classList.remove("active");
+        els.statusTitle.textContent = "Condiciones pendientes";
+        const reasons = [];
+        if (!isGreen) reasons.push("falta confirmar zona verde MVRV-Z");
+        if (!currentState.belowRealized) reasons.push("BTC no está por debajo del precio realizado");
+        els.statusDesc.textContent = "En espera: " + reasons.join(" y ") + ".";
+      }
+    }
+
+    function parseExplore21Payload(data) {
+      const series = Array.isArray(data) ? data : (data?.data || data?.series || []);
+      if (!Array.isArray(series) || series.length === 0) {
+        throw new Error("Sin registros en la respuesta");
+      }
+
+      const last = series[series.length - 1];
+      const mvrv = Number(last.mvrvZ ?? last.mvrv_z ?? last.zscore ?? last.z_score ?? last.mvrv);
+      const price = Number(last.price ?? last.btcPrice ?? last.btc_price ?? last.close);
+      const realized = Number(last.realizedPrice ?? last.realized_price ?? last.realized);
+      const rawDate = last.date ?? last.timestamp ?? last.time ?? "";
+
+      let dateLabel = "último dato";
+      if (rawDate) {
+        const d = new Date(rawDate);
+        dateLabel = Number.isNaN(d.getTime()) ? String(rawDate).slice(0, 10) : d.toISOString().slice(0, 10);
+      }
+
+      return {
+        mvrv: Number.isFinite(mvrv) ? mvrv : null,
+        price: Number.isFinite(price) ? price : null,
+        realized: Number.isFinite(realized) ? realized : null,
+        date: dateLabel
+      };
+    }
+
+    async function fetchData() {
+      els.statusTitle.textContent = "Actualizando datos...";
+      try {
+        const res = await fetch(ENDPOINT, { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const json = await res.json();
+        const parsed = parseExplore21Payload(json);
+
+        currentState.mvrv = parsed.mvrv;
+        currentState.price = parsed.price;
+        currentState.realized = parsed.realized;
+        currentState.date = parsed.date;
+        currentState.belowRealized = (
+          typeof parsed.price === "number" &&
+          typeof parsed.realized === "number" &&
+          parsed.price < parsed.realized
+        );
+
+        els.mvrvVal.textContent = currentState.mvrv !== null ? currentState.mvrv.toFixed(3) : "--";
+        els.mvrvMeta.textContent = "Dato diario · " + currentState.date;
+
+        els.priceVal.textContent = formatUsd(currentState.price);
+        els.priceMeta.textContent = "USD · " + currentState.date;
+
+        els.realizedVal.textContent = formatUsd(currentState.realized);
+        els.realizedMeta.textContent = "Dato diario · " + currentState.date;
+
+        if (currentState.price !== null && currentState.realized !== null) {
+          els.cmpVal.textContent = currentState.belowRealized ? "BTC por debajo" : "BTC por encima";
+          els.cmpVal.className = "val " + (currentState.belowRealized ? "ok-text" : "wait-text");
+          els.cmpMeta.textContent = currentState.belowRealized ? "Condición de precio cumplida" : "Por encima del realizado";
+        }
+
+        evaluateConditions();
+      } catch (err) {
+        els.statusTitle.textContent = "No se pudo actualizar en este momento";
+        els.statusDesc.textContent = "Detalle: " + err.message + ". Puedes reintentar con 'Actualizar datos'.";
+      }
+    }
+
+    els.unlockAudioBtn.addEventListener("click", () => {
+      playToneBurst();
+      els.statusDesc.textContent = "Audio y vibración probados y habilitados en esta sesión.";
+    });
+
+    els.stopAlertBtn.addEventListener("click", () => {
+      stopAlarmLoop();
+      els.statusDesc.textContent = "Alerta silenciada manualmente.";
+    });
+
+    els.notifBtn.addEventListener("click", async () => {
+      if (!("Notification" in window)) {
+        els.statusDesc.textContent = "Este navegador no soporta notificaciones del sistema.";
+        return;
+      }
+      const perm = await Notification.requestPermission();
+      els.statusDesc.textContent = "Estado de notificaciones: " + perm + ".";
+    });
+
+    els.refreshBtn.addEventListener("click", fetchData);
+    els.greenToggle.addEventListener("change", evaluateConditions);
+    els.alarmToggle.addEventListener("change", evaluateConditions);
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") {
+        evaluateConditions();
+      } else {
+        stopAlarmLoop();
+      }
+    });
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    fetchData();
+  </script>
+</body>
+</html>

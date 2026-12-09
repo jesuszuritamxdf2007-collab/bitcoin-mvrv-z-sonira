@@ -1,0 +1,10 @@
+{
+  "name": "Bitcoin MVRV-Z Sonora",
+  "short_name": "MVRV-Z Sonora",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1218",
+  "theme_color": "#0b1218",
+  "description": "Monitor de valoración BTC con alarma sonora y vibración"
+}
